@@ -789,5 +789,15 @@
 			initial-output = <0x5a>;
 			status = "okay";
 		};
+
+		test_gpio_delay: gpio-delay {
+			compatible = "zephyr,gpio-delay";
+			gpio-controller;
+			#gpio-cells = <2>;
+			gpios = <&test_gpio 0 0>, <&test_gpio 1 0>;
+			rise-delays-us = <1000 0>;
+			fall-delays-us = <0 500>;
+			status = "okay";
+		};
 	};
 };
